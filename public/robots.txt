@@ -12,3 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://ricky-neon.vercel.app/sitemap.xml
+
+# cmlja3l7cm9ib3RzX3RhbGtfdG9vX211Y2h9

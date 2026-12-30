@@ -74,7 +74,6 @@ export const PROJECTS: Project[] = [
     description:
       "A modular humanoid reception robot that guides campus visitors using a college-specific dataset — voice recognition, gesture control and interactive behaviour on a Raspberry Pi 4 + Arduino Mega control stack.",
     tags: ["Raspberry Pi 4", "Arduino Mega", "Python", "AI Dataset", "Sensors"],
-    repo: `${GH}/chrisbo`,
     status: "ACTIVE",
     visual: "robot",
     specs: ["BRAIN // RASPBERRY PI 4", "MOTION // ARDUINO MEGA", "I/O // VOICE · GESTURE"],

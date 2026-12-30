@@ -1,6 +1,7 @@
 export type ExperienceEntry = {
   id: string;
   period: string;
+  /** Leave empty to show the company name as the heading instead. */
   role: string;
   org: string;
   place: string;
@@ -9,6 +10,42 @@ export type ExperienceEntry = {
 };
 
 export const EXPERIENCE: ExperienceEntry[] = [
+  {
+    id: "accenture",
+    period: "DEC 2026 — PRESENT",
+    role: "",
+    org: "Accenture",
+    place: "",
+    work: [],
+    tech: [],
+  },
+  {
+    id: "aerovant",
+    period: "OCT 2026 — DEC 2026",
+    role: "Software and Security Engineer",
+    org: "Aerovant Technologies",
+    place: "",
+    work: [
+      "Developed software for threatready.io.",
+      "Handled cybersecurity and infrastructure management.",
+      "Ran DevOps and deployment.",
+      "Carried out software testing and quality assurance.",
+    ],
+    tech: ["Software Development", "Cybersecurity", "Infrastructure", "DevOps", "QA"],
+  },
+  {
+    id: "accenture-training",
+    period: "MAY 2026 — DEC 2026",
+    role: "Cloud Native Microservices Engineer (training)",
+    org: "Accenture",
+    place: "",
+    work: [
+      "Learned to build microservices with Java, Spring Boot, Node.js and Express.",
+      "Worked with PostgreSQL, RabbitMQ and API gateways.",
+      "Learned Docker and Kubernetes for containers and orchestration.",
+    ],
+    tech: ["Java", "Spring Boot", "Node.js", "Express", "PostgreSQL", "RabbitMQ", "API Gateway", "Docker", "Kubernetes"],
+  },
   {
     id: "terraeagle",
     period: "JAN 2026 — MAY 2026",

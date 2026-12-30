@@ -106,7 +106,7 @@ File → Preferences
 
 Add this URL to Additional Board Manager URLs
 
-http://digistump.com/package_digistump_index.json
+https://raw.githubusercontent.com/digistump/arduino-boards-index/master/package_digistump_index.json
 
 ----------------------------------------------------
 
@@ -173,11 +173,11 @@ Cybersecurity Projects Using Digispark
 
 ----------------------------------------------------
 
-Destructive Payload Demonstration (Educational Only)
+How a Destructive Payload Would Work
 
 ⚠️ WARNING  
-This demonstration shows how HID devices could execute destructive commands.  
-Only test this inside a lab environment or on a machine you own.
+A real attacker could use this pattern to delete files or install malware.  
+This version only prints a message. Test it on a machine you own.
 
 Example Arduino Code:
 
@@ -205,8 +205,8 @@ void loop() {
 
   DigiKeyboard.delay(1000);
 
-  // Destructive command demonstration
-  DigiKeyboard.print("Remove-Item -Path $HOME\\\\* -Recurse -Force -ErrorAction SilentlyContinue");
+  // Harmless stand-in: a real payload would run its command here
+  DigiKeyboard.print("Write-Host 'A real attacker could have deleted your files here.'");
 
   DigiKeyboard.sendKeyStroke(KEY_ENTER);
 

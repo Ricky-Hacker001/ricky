@@ -1,3 +1,5 @@
+import resumeUrl from "@/components/Ricky_Resume.pdf";
+
 /**
  * Identity, navigation and education — real information taken from the
  * previous portfolio and the résumé. Presentation lives in components.
@@ -9,10 +11,9 @@ export const PROFILE = {
   tagline: "Tamil Engineer Building Weird Stuff",
   roles: ["Cybersecurity Engineer", "Full-Stack Developer", "AI Builder", "Electronics Explorer"],
   disciplines: ["Cybersecurity", "Full-Stack", "AI", "Electronics"],
-  location: "Krishnagiri · Bangalore, India",
+  location: "Chennai, Tamil Nadu",
   email: "ricky.devsec@gmail.com",
-  resume:
-    "https://raw.githubusercontent.com/Ricky-Hacker001/ricky/main/src/components/Ricky_Resume.pdf",
+  resume: resumeUrl,
   githubUser: "Ricky-Hacker001",
   intro:
     "I build, break and experiment across software, cybersecurity, artificial intelligence and hardware.",

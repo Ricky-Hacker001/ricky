@@ -70,6 +70,7 @@ function parse(content: string): Block[] {
       continue;
     }
 
+    if (line.trim() === "Image:") continue;
     const img = line.match(IMG_RE);
     if (img) {
       flushPara();
@@ -126,61 +127,31 @@ const linkify = (text: string): ReactNode =>
     )
   );
 
-const PostBody = ({ content }: { content: string }) => {
-  const blocks = parse(content);
-  return (
-    <div className="article space-y-5">
-      {blocks.map((b, i) => {
-        switch (b.t) {
-          case "divider":
-            return <hr key={i} className="my-9 border-0" style={{ height: 1, background: "linear-gradient(90deg,var(--line-strong),transparent)" }} />;
-          case "code":
-            return <CodeBlock key={i} code={b.text} language={b.lang} />;
-          case "img":
-            return (
-              <figure key={i} className="my-6">
-                <img
-                  src={b.src}
-                  alt=""
-                  loading="lazy"
-                  className="mx-auto max-h-[380px] w-auto rounded-xl border border-[var(--line)]"
-                  style={{ maxWidth: b.width ? `${Math.min(Number(b.width) * 1.4, 360)}px` : "100%" }}
-                />
-              </figure>
-            );
-          case "heading":
-            return (
-              <h2 key={i} className="!mt-10 flex items-center gap-3 font-display text-[1.4rem] font-semibold tracking-[-0.01em] text-white">
-                <span className="h-4 w-1 bg-signal-red" />
-                {b.text}
-              </h2>
-            );
-          case "list":
-            return b.ordered ? (
-              <ol key={i} className="ml-1 space-y-2">
-                {b.items.map((it, j) => (
-                  <li key={j} className="flex gap-3 text-[var(--text-dim)]">
-                    <span className="font-mono text-[12px] text-signal-red">{String(j + 1).padStart(2, "0")}</span>
-                    <span>{linkify(it)}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <ul key={i} className="ml-1 space-y-2">
-                {b.items.map((it, j) => (
-                  <li key={j} className="flex gap-3 text-[var(--text-dim)]">
-                    <span className="mt-[9px] h-1 w-1 shrink-0 bg-signal-red" />
-                    <span>{linkify(it)}</span>
-                  </li>
-                ))}
-              </ul>
-            );
-          default:
-            return <p key={i}>{linkify(b.text)}</p>;
+const PostBody = ({ content }: { content: string }) => (
+  <div className="article">
+    {parse(content).map((b, i) => {
+      switch (b.t) {
+        case "divider":
+          return null; // headings already separate the sections
+        case "code":
+          return <CodeBlock key={i} code={b.text} language={b.lang} />;
+        case "img":
+          return (
+            <figure key={i}>
+              <img src={b.src} alt="Illustration for this post" loading="lazy" width={b.width} onError={(e) => (e.currentTarget.hidden = true)} />
+            </figure>
+          );
+        case "heading":
+          return <h2 key={i}>{b.text}</h2>;
+        case "list": {
+          const items = b.items.map((it, j) => <li key={j}>{linkify(it)}</li>);
+          return b.ordered ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>;
         }
-      })}
-    </div>
-  );
-};
+        default:
+          return <p key={i}>{linkify(b.text)}</p>;
+      }
+    })}
+  </div>
+);
 
 export default PostBody;
