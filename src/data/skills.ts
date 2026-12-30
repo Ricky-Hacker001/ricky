@@ -75,14 +75,14 @@ export const SKILL_NODES: SkillNode[] = [
   {
     key: "fullstack",
     label: "FULL STACK",
-    items: ["React", "Node.js", "Express", "FastAPI", "Java", "Spring Boot", "PHP", "MySQL", "MongoDB"],
+    items: ["React", "Node.js", "Express", "FastAPI", "Java", "Spring Boot", "PHP", "MySQL", "PostgreSQL", "MongoDB", "RabbitMQ"],
   },
   {
     key: "ai",
     label: "AI",
     items: ["Python", "PyTorch", "TensorFlow", "YOLO", "ONNX", "OpenCV", "LLMs", "AI Agents"],
   },
-  { key: "cloud", label: "CLOUD", items: ["AWS", "Terraform", "Nginx", "Vercel"] },
+  { key: "cloud", label: "CLOUD", items: ["AWS", "Terraform", "Nginx", "API Gateways", "Vercel"] },
   { key: "devops", label: "DEVOPS", items: ["Docker", "Kubernetes", "GitHub Actions", "Git", "Linux"] },
   {
     key: "electronics",
